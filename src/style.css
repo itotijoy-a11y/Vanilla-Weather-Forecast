@@ -47,7 +47,7 @@ header {
 }
 
 main {
- padding: 20px;
+ padding: 0%;
   
 }
 
@@ -70,7 +70,7 @@ main {
 }
 
 .weather-search-details strong {
-  color: #fb8282;
+  color: #f85596;
 }
 
 .weather-search-info {
@@ -80,6 +80,7 @@ main {
 .weather-search-temperature {
   font-size: 68px;
   font-weight: bold;
+  text-align: center;
 }
 .weather-search-unit {
   font-size: 16px;
@@ -87,31 +88,35 @@ main {
 }
 .weather-forecast {
   display: flex;
-  justify-content: space-between;
-  margin-top: 20px;
+  justify-content: space-around;
+  margin-top: 10px;
 }
 .weather-forecast-date {
   text-align: center;
   color: rgba(39, 33, 66, 0.4);
   font-size: 14px;
-  line-height: 18px;
-  margin-bottom: 15px;
+  line-height: 20px;
+  margin-bottom: 10px;
 }
 .weather-forecast-icon {
-  text-align: center;
-  font-size: 30px;
+  width: 100%;
+  height: 65px;
+  display:block;
+  margin-bottom: 0 auto;
 }
 .weather-forecast-temperatures {
   text-align: center;
-  color: #fb8282;
+  color: #f85596;
   display: flex;
   justify-content: center;
   margin-top: 10px;
 }
 .weather-forecast-temperature {
-   padding: 0 10px;
-}
+   text-align: center;
+   padding: 0 5px;
+   font-size: 12px;
 
+}
 .weather-search-icon {
   height: 70px;
   width: 80px;

@@ -50,33 +50,39 @@ function handleSearchSubmit(event) {
  
   searchCity(searchInput.value);
 }
+
+function formatDay(timestamp) {
+  let date = new Date(timestamp * 1000);
+  let day = date.getDay();
+  let days = ["Wed", "Thur", "Fri", "Sat", "Sun", "Mon", "Tue"];
+  return days[day];
+}
+
 function getForecast(city) {
   let apiKey = "9ff63064798087c4btf60cfaebaoedd2";
   let apiUrl = `https://api.shecodes.io/weather/v1/forecast?query=${city}&key=${apiKey}&units=metric`;
   axios.get(apiUrl).then(displayForecast);
 }
 function displayForecast(response) {
-  console.log(response.data);
-
-  let days = ["Mon", "Tue", "Wed", "Thu", "Fri"];
   let forecastHtml = "";
-  
-  
-  days.forEach(function (day) {
+
+  response.data.daily.forEach(function (forecastDay, index) {
+    if (index < 5) {
   forecastHtml =
-  forecastHtml + 
-  
-  `<div class="weather-forecast-day">
-  <div class="weather-forecast-date">${day}</div>
-  <div class="weather-forecast-icon">⛅</div>
+    forecastHtml +
+    `
+    <div class="weather-forecast-day">
+  <div class="weather-forecast-date">${formatDay(forecastDay.time)}</div>
+ <img src="${forecastDay.condition.icon_url}" class="weather-forecast-icon" />
   <div class="weather-forecast-temperatures">
     <div class="weather-forecast-temperature">
-    <strong>20°C</strong>
+    <strong>${Math.round(forecastDay.temperature.maximum)}°</strong>
   </div>
-    <div class="weather-forecast-temperature">9°C</div>
+    <div class="weather-forecast-temperature">${Math.round(forecastDay.temperature.minimum)}°</div>
   </div>
   </div>
   `;
+}
 });
   
   let forecast = document.querySelector("#forecast");
