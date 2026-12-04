@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="src/style.css" />
+    <link rel="<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    
+<script src="https://cdn.jsdelivr.net/npm/axios@1.20.0/dist/axios.min.js"></script>
+<title>Vanilla-Weather-Forecast</title>
+</head>
+<body>
+    <div class="weather">
+   <header>
+    <form class="search-form" id="search-form">
+        <input type="search" 
+        placeholder="Enter city name..." 
+        required
+        id="search-form-input" 
+        class="search-form-input" />
+        <input type="submit" value="search" class="search-form-button" />
+    </form>
+</header>
+<main>
+    <div class="weather-search-app">
+    <div>
+  <h1 class="weather-search-city" id="city"></h1>
+  <p class="weather-search-details">
+    <span id="time"></span>
+    <span id="description"></span>
+    <br />
+    Humidity: <strong id="humidity"></strong>, Wind: <strong id="wind-speed"></strong>
+  </p>
+  </div>
+  <div class="weather-search-info">
+  <div id="icon"></div>
+  <div class="weather-search-temperature" id="temperature"></div>
+  <div class="weather-search-unit">°C</div>
+   </div>
+  </div>
+  <div class="weather-forecast" id="forecast">
+  </div>
+    </div>
+    </div>
+  </div>
+  </main>
+  <footer>This project was coded by
+    <a href="https://github.com/itotijoy-a11y/" target="_blank">Joyce Korir</a> is
+    <a href="https://github.com/itotijoy-a11y/Weather-Forecast" target="_blank">open-sourced on Github</a> and
+    <a href ="https://weather-forecast-joyce.netlify.app/" target="_blank">hosted on Netlify</a>
+    </footer>
+    </div>
+    <script src="src/app.js"></script>  
+</body>
+</html>
